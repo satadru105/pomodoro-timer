@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo List + Pomodoro Timer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo">⚡</div>
+        <div>
+          <p class="eyebrow">FocusFlow</p>
+          <h1>Professional Task & Pomodoro Dashboard</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <nav class="nav-links">
+          <a href="#tasks">Tasks</a>
+          <a href="#pomodoro">Pomodoro</a>
+          <a href="#insights">Insights</a>
+        </nav>
+        <button id="theme-toggle" class="secondary">Light mode</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Stay organized. Stay focused.</p>
+        <h2>Manage your tasks, deadlines, and focus sessions in one polished workspace.</h2>
+        <p>Use this dashboard for your personal workflow or show it on your resume as a polished productivity project.</p>
+        <div class="project-summary">
+          <p><strong>FocusFlow</strong> is a career-ready productivity app built with clean UI, local persistence, browser notifications, task exporting, and a Pomodoro timer. It demonstrates modern front-end features for task planning, time-boxing, and desktop-style alerts.</p>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <article class="stat-card">
+          <span class="stat-label">Total tasks</span>
+          <strong id="stat-total">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Completed</span>
+          <strong id="stat-completed">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Overdue</span>
+          <strong id="stat-overdue">0</strong>
+        </article>
+      </div>
+    </section>
+
+    <main>
+      <section id="tasks" class="panel todo-panel">
+        <div class="panel-header">
+          <h2>Todo List</h2>
+          <span class="meta">Add tasks and mark them complete</span>
+        </div>
+
+        <form id="task-form" class="task-form">
+          <input id="task-input" type="text" placeholder="New task name" autocomplete="off" />
+          <input id="task-deadline" type="datetime-local" />
+          <select id="task-priority" aria-label="Task priority">
+            <option value="Normal">Normal</option>
+            <option value="High">High Priority</option>
+            <option value="Low">Low Priority</option>
+          </select>
+          <button type="submit">Add</button>
+        </form>
+        <div class="task-tools">
+          <button id="export-tasks" class="secondary">Export Tasks</button>
+          <button id="import-tasks" class="secondary">Import Tasks</button>
+          <input id="import-file" type="file" accept="application/json" hidden />
+        </div>
+
+        <ul id="task-list" class="task-list"></ul>
+      </section>
+
+      <section class="panel timer-panel">
+        <div class="panel-header">
+          <h2>Pomodoro Timer</h2>
+          <span class="meta">Work, short break, and long break</span>
+        </div>
+
+        <div class="timer-display">
+          <div class="timer-mode" id="timer-mode">Work</div>
+          <div class="timer-value" id="timer-value">25:00</div>
+          <div class="timer-status" id="timer-status">Paused</div>
+        </div>
+
+        <div class="timer-controls">
+          <button id="start-pause">Start</button>
+          <button id="reset-timer">Reset</button>
+        </div>
+
+        <div class="notification-panel">
+          <button id="enable-notifications">Enable Alerts</button>
+          <span class="notification-help">Sound and browser reminders for timer finish and due tasks.</span>
+          <span class="notification-status" id="notification-status">Notification permission: not requested</span>
+        </div>
+
+        <div id="toast" class="toast" aria-live="polite"></div>
+
+        <div class="timer-display">
+          <div class="timer-progress">
+            <div class="timer-progress-bar" id="timer-progress-bar"></div>
+          </div>
+        </div>
+
+        <div class="timer-settings">
+          <label>
+            Work
+            <input id="work-minutes" type="number" min="1" value="25" />
+            min
+          </label>
+          <label>
+            Short break
+            <input id="short-minutes" type="number" min="1" value="5" />
+            min
+          </label>
+          <label>
+            Long break
+            <input id="long-minutes" type="number" min="1" value="15" />
+            min
+          </label>
+        </div>
+
+        <div class="timer-actions">
+          <button data-mode="work" class="mode-button active">Work</button>
+          <button data-mode="short" class="mode-button">Short Break</button>
+          <button data-mode="long" class="mode-button">Long Break</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
